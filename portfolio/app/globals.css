@@ -120,12 +120,37 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@theme {
+  /* Brand Colors */
+  --color-brand: #9f1239;
+  --color-brand-container: #ffd9dc;
+  --color-brand-accent: #9f1239;
+
+  /* Secondary Colors */
+  --color-secondary: #475569;
+  --color-secondary-container: #e2e8f0;
+
+  /* Surface Colors */
+  --color-surface: #faf6f4;
+  --color-surface-container: #efe7e3;
+  --color-surface-container-high: #e6dcd7;
+  --color-surface-container-low: #f5efec;
+  --color-surface-container-lowest: #ffffff;
+
+  /* Neutral & Outline Colors */
+  --color-outline: #8c7d7e;
+  --color-outline-variant: #ddd2ce;
+
+  /* Status Colors */
+  --color-error: #ba1a1a;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-dm;
+    @apply text-foreground font-dm;
   }
   html {
     @apply font-sans;

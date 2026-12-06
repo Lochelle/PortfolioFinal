@@ -84,7 +84,10 @@ const Section1 = ({ ref }: Section1Props) => {
   }));
 
   return (
-    <div className="flex flex-col py-32 px-16" ref={container}>
+    <div
+      className="flex flex-col py-32 px-16 bg-surface-container/50"
+      ref={container}
+    >
       <div className="flex flex-col gap-x-16 w-full items-center justify-center">
         <div className="flex flex-col gap-y-8 items-center justify-center">
           <p className="font-ibm-mono text-black/50 tracking-tighter control">
