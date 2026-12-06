@@ -108,7 +108,7 @@ export default function Home() {
   return (
     <main ref={container} className="h-screen overflow-hidden">
       <div className="presentation relative h-screen overflow-hidden">
-        <section className="slide absolute inset-0 bg-white">
+        <section className="slide absolute inset-0 z-[1] bg-white">
           <Section1
             ref={(el) => {
               slideRefs.current[0] = el;
@@ -116,11 +116,11 @@ export default function Home() {
           />
         </section>
 
-        <section className="slide absolute inset-0 bg-gray-100">
+        <section className="slide absolute inset-0 bg-gray-100 opacity-0 invisible">
           <Section2 />
         </section>
 
-        <section className="slide absolute inset-0 bg-black text-white">
+        <section className="slide absolute inset-0 bg-black text-white opacity-0 invisible">
           <Section3 />
         </section>
       </div>
