@@ -12,7 +12,7 @@ export type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   { index: 1, code: "02", label: "About" },
   { index: 2, code: "03", label: "Works" },
-  { index: 3, code: "04", label: "Contact Me" },
+  { index: 3, code: "04", label: "Contacts" },
 ];
 
 type NavbarProps = {
@@ -29,10 +29,10 @@ const Navbar = ({
   return (
     <header
       className={cn(
-        "fixed top-0 inset-x-0 z-50 border-b backdrop-blur-md transition-colors duration-500",
+        "fixed top-0 inset-x-0 z-50 backdrop-blur-md transition-colors duration-500",
         isDark
           ? "bg-black/70 text-white border-white/15"
-          : "bg-transparent text-black border-black/10",
+          : "bg-transparent text-black",
       )}
     >
       <nav

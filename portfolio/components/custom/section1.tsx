@@ -86,7 +86,7 @@ const Section1 = ({ ref }: Section1Props) => {
                 Hi, I'm <span className="text-brand">Lusil.</span>
               </h1>
               <h1 className="font-space-grotesk font-semibold leading-none text">
-                A Software Engineer.
+                A Freelance Developer.
               </h1>
             </div>
             <p className="text">
@@ -103,7 +103,7 @@ const Section1 = ({ ref }: Section1Props) => {
                 <li key={item.code} className="links cursor-pointer">
                   <button
                     type="button"
-                    className="group relative flex font-ibm-mono md:text-8xl text-5xl hover:text-brand cursor-pointer"
+                    className="group relative flex font-ibm-mono md:text-9xl text-5xl hover:text-brand cursor-pointer"
                     onClick={() => {
                       console.log("hello");
                     }}
