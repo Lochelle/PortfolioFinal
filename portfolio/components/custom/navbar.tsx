@@ -10,9 +10,9 @@ export type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { index: 0, code: "01", label: "Intro" },
-  { index: 1, code: "02", label: "Works" },
-  { index: 2, code: "03", label: "Contact Me" },
+  { index: 1, code: "02", label: "About Me" },
+  { index: 2, code: "03", label: "Works" },
+  { index: 3, code: "04", label: "Contact Me" },
 ];
 
 type NavbarProps = {
@@ -49,7 +49,7 @@ const Navbar = ({
           </span>
           <span
             className={cn(
-              "hidden sm:inline-block font-ibm-mono text-xs tracking-tighter transition-colors duration-500",
+              "sm:inline-block font-ibm-mono text-xs tracking-tighter transition-colors duration-500",
               isDark ? "text-white/50" : "text-black/50",
             )}
           >

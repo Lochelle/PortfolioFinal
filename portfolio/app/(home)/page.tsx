@@ -3,6 +3,7 @@ import Navbar from "@/components/custom/navbar";
 import Section1, { type SlideHandle } from "@/components/custom/section1";
 import Section2 from "@/components/custom/section2";
 import Section3 from "@/components/custom/section3";
+import Section4 from "@/components/custom/section4";
 import { gsap, Observer, useGSAP } from "@/lib/gsap";
 import { useRef, useState } from "react";
 
@@ -144,7 +145,7 @@ export default function Home() {
       <Navbar
         activeIndex={activeIndex}
         onSelectSlide={(index) => goToSlideRef.current(index)}
-        isDark={activeIndex === 2}
+        isDark={false}
       />
       <div className="presentation relative h-screen overflow-hidden">
         <section className="slide absolute inset-0 z-[1] flex items-center justify-center">
@@ -159,8 +160,12 @@ export default function Home() {
           <Section2 />
         </section>
 
-        <section className="slide absolute inset-0 bg-black text-white opacity-0 invisible">
+        <section className="slide absolute inset-0 bg-gray-100 text-white opacity-0 invisible">
           <Section3 />
+        </section>
+
+        <section className="slide absolute inset-0 bg-gray-100 text-white opacity-0 invisible">
+          <Section4 />
         </section>
       </div>
     </main>
