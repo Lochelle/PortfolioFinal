@@ -9,10 +9,10 @@ export type NavItem = {
   label: string;
 };
 
-const NAV_ITEMS: NavItem[] = [
+export const NAV_ITEMS: NavItem[] = [
   { index: 0, code: "01", label: "Intro" },
-  { index: 1, code: "02", label: "Work" },
-  { index: 2, code: "03", label: "Contact" },
+  { index: 1, code: "02", label: "Works" },
+  { index: 2, code: "03", label: "Contact Me" },
 ];
 
 type NavbarProps = {
@@ -68,18 +68,22 @@ const Navbar = ({
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "group relative flex items-center gap-1.5 py-1 font-ibm-mono text-xs uppercase tracking-wider transition-opacity duration-300 cursor-pointer",
-                    isActive ? "opacity-100" : "opacity-45 hover:opacity-85",
+                    isActive
+                      ? "opacity-100 text-brand"
+                      : "opacity-45 hover:opacity-85 hover:text-brand/50",
                   )}
                 >
                   <span
                     className={cn(
                       "transition-colors duration-500",
-                      isDark ? "text-white/50" : "text-brand",
+                      isDark ? "text-white/50" : "",
                     )}
                   >
                     {item.code}
                   </span>
-                  <span className="text-brand">{item.label}</span>
+                  <span className="transition-colors duration-500">
+                    {item.label}
+                  </span>
                   <span
                     className={cn(
                       "absolute bottom-0 left-0 h-px w-full origin-left transition-transform duration-300",

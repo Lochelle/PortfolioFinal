@@ -1,6 +1,7 @@
 "use client";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useImperativeHandle, useRef, type Ref } from "react";
+import { NAV_ITEMS } from "./navbar";
 
 export type SlideHandle = {
   enter: () => void;
@@ -19,11 +20,14 @@ const Section1 = ({ ref }: Section1Props) => {
   useGSAP(
     () => {
       const t1 = gsap.timeline();
-      t1.from(".control", {
-        y: 30,
-        opacity: 0,
-        duration: 1,
+      t1.set(".cont", {
+        visibility: "visible",
       })
+        .from(".control", {
+          y: 30,
+          opacity: 0,
+          duration: 1,
+        })
         .addLabel("start2")
         .from(
           ".text",
@@ -70,14 +74,14 @@ const Section1 = ({ ref }: Section1Props) => {
   }));
 
   return (
-    <div className="flex flex-col py-32 px-64" ref={container}>
-      <div className="grid grid-cols-2 gap-x-16 w-full items-center justify-center">
-        <div className="flex flex-col gap-y-4 items-end">
+    <div className="flex flex-col md:py-32 md:px-64 px-4" ref={container}>
+      <div className="md:grid grid-cols-2 flex flex-col md:gap-x-16 gap-y-16 w-full md:items-center items-start justify-center invisible cont">
+        <div className="flex flex-col md:gap-y-4 gap-y-2 md:items-end items-start">
           <p className="font-ibm-mono text-black/50 tracking-tighter control">
             01 / INTRODUCTION
           </p>
-          <div className="flex flex-col text-end gap-y-8">
-            <div className="leading-none text-[56px]">
+          <div className="flex flex-col md:text-end md:gap-y-8 gap-y-2">
+            <div className="leading-none md:text-[56px] text-5xl">
               <h1 className="font-space-grotesk font-semibold text">
                 Hi, I'm <span className="text-brand">Lusil.</span>
               </h1>
@@ -117,11 +121,24 @@ const Section1 = ({ ref }: Section1Props) => {
           </div> */}
         </div>
         <div className="flex flex-col">
-          <div className="flex flex-col font-ibm-mono text-8xl">
-            <h1 className="links">About</h1>
-            <h1 className="links">Works</h1>
-            <h1 className="links">Contact Me</h1>
-          </div>
+          <ul className="flex flex-col font-ibm-mono text-8xl">
+            {NAV_ITEMS.map((item) => {
+              return (
+                <li key={item.code} className="links cursor-pointer">
+                  <button
+                    type="button"
+                    className="group relative flex font-ibm-mono md:text-8xl text-5xl hover:text-brand cursor-pointer"
+                    onClick={() => {
+                      console.log("hello");
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    <span className="absolute -bottom-2 w-full left-0 h-1 origin-left transition transform duration-300 scale-x-0 group-hover:scale-x-100 bg-brand" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </div>
