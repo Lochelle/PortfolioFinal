@@ -1,5 +1,4 @@
 import { gsap, useGSAP } from "@/lib/gsap";
-import { Button } from "@base-ui/react";
 import { Ref, useImperativeHandle, useRef } from "react";
 
 export type SlideHandle = {
@@ -84,9 +83,12 @@ const Section2 = ({ ref }: Section1Props) => {
             </div>
           </div>
           <div className="flex flex-row gap-x-2">
-            <Button className="bg-transparent border border-brand text-brand hover:bg-brand/75 rounded-md shadow-lg drop-shadow-lg px-8 py-2 hover:text-white text">
+            <a
+              href="/about"
+              className="bg-transparent border border-brand text-brand hover:bg-brand/75 rounded-md shadow-lg drop-shadow-lg px-8 py-2 hover:text-white text"
+            >
               Know more
-            </Button>
+            </a>
           </div>
         </div>
       </div>
