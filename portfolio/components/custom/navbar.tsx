@@ -10,7 +10,7 @@ export type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { index: 1, code: "02", label: "About Me" },
+  { index: 1, code: "02", label: "About" },
   { index: 2, code: "03", label: "Works" },
   { index: 3, code: "04", label: "Contact Me" },
 ];

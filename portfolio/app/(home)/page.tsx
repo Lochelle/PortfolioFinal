@@ -156,8 +156,12 @@ export default function Home() {
           />
         </section>
 
-        <section className="slide absolute inset-0 bg-gray-100 opacity-0 invisible">
-          <Section2 />
+        <section className="slide absolute inset-0 bg-gray-100 opacity-0 flex items-center justify-center invisible">
+          <Section2
+            ref={(el) => {
+              slideRefs.current[1] = el;
+            }}
+          />
         </section>
 
         <section className="slide absolute inset-0 bg-gray-100 text-white opacity-0 invisible">

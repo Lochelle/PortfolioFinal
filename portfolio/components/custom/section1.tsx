@@ -90,35 +90,11 @@ const Section1 = ({ ref }: Section1Props) => {
               </h1>
             </div>
             <p className="text">
-              I partner with cultural institutions, type foundries, and product
-              teams to craft calm, grid-driven digital experiences with
-              intentional motion.
+              I'm a Computer Science graduate exploring the world of software
+              adevelopment, with a focus on building applications and working on
+              the backend.
             </p>
           </div>
-          {/* <div className="flex border-t w-fit items-center px-8 justify-center list">
-            <ul className="grid grid-cols-3 gap-x-8 mt-4 place-items-center text-center">
-              <li>
-                <p className="font-ibm-mono text-black/50 text-sm">BASE</p>
-                <p>Leyte, Philippines</p>
-              </li>
-              <li>
-                <p className="font-ibm-mono text-black/50 text-sm">PRACTICE</p>
-                <p>3 Years</p>
-              </li>
-              <li>
-                <p className="font-ibm-mono text-black/50 text-sm">STATUS</p>
-                <p>Open</p>
-              </li>
-            </ul>
-          </div> */}
-          {/* <div className="flex flex-row gap-x-4 button">
-            <Button className="px-8 py-4 drop-shadow-lg border bg-brand hover:bg-brand/75 border-gray-500/25">
-              Start presentation
-            </Button>
-            <Button className="px-8 py-4 drop-shadow-lg bg-white border border-gray-500/25 text-black/75 hover:text-white">
-              Direct contact
-            </Button>
-          </div> */}
         </div>
         <div className="flex flex-col">
           <ul className="flex flex-col font-ibm-mono text-8xl">
@@ -132,8 +108,8 @@ const Section1 = ({ ref }: Section1Props) => {
                       console.log("hello");
                     }}
                   >
-                    <span>{item.label}</span>
-                    <span className="absolute -bottom-2 w-full left-0 h-1 origin-left transition transform duration-300 scale-x-0 group-hover:scale-x-100 bg-brand" />
+                    <span className="">{item.label}</span>
+                    <span className="absolute -bottom-2 w-full left-0 h-1 origin-left transition-transform duration-300 scale-x-0 group-hover:scale-x-100 bg-brand" />
                   </button>
                 </li>
               );
