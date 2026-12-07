@@ -1,13 +1,16 @@
 "use client";
+import Navbar from "@/components/custom/navbar";
 import Section1, { type SlideHandle } from "@/components/custom/section1";
 import Section2 from "@/components/custom/section2";
 import Section3 from "@/components/custom/section3";
 import { gsap, Observer, useGSAP } from "@/lib/gsap";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export default function Home() {
   const container = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(SlideHandle | null)[]>([]);
+  const goToSlideRef = useRef<(index: number) => void>(() => {});
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useGSAP(
     () => {
@@ -15,14 +18,14 @@ export default function Home() {
       if (slides.length <= 1) return;
 
       let currentIndex = 0;
-      let isAnimating = false;
+      let lastWheelTime = 0;
+      let transitionTl: gsap.core.Timeline | null = null;
 
       gsap.set(slides, { autoAlpha: 0, zIndex: 0 });
       gsap.set(slides[0], { autoAlpha: 1, zIndex: 1 });
 
-      const goToSlide = async (nextIndex: number) => {
+      const goToSlide = (nextIndex: number, fromWheel = false) => {
         if (
-          isAnimating ||
           nextIndex === currentIndex ||
           nextIndex < 0 ||
           nextIndex >= slides.length
@@ -30,33 +33,64 @@ export default function Home() {
           return;
         }
 
-        isAnimating = true;
+        if (fromWheel) {
+          const now = performance.now();
+          if (now - lastWheelTime < 300) return;
+          lastWheelTime = now;
+        }
+
+        const wasInterrupted = Boolean(transitionTl?.isActive());
+        if (transitionTl) {
+          transitionTl.kill();
+          gsap.killTweensOf(slides);
+        }
+
         const outgoingIndex = currentIndex;
         const outgoing = slides[outgoingIndex];
         const incoming = slides[nextIndex];
         currentIndex = nextIndex;
+        setActiveIndex(nextIndex);
 
-        await slideRefs.current[outgoingIndex]?.exit();
+        slides.forEach((slide, index) => {
+          if (index !== outgoingIndex && index !== nextIndex) {
+            gsap.set(slide, { autoAlpha: 0, zIndex: 0 });
+          }
+        });
+
+        const outgoingHandle = slideRefs.current[outgoingIndex];
+        outgoingHandle?.exit();
+
+        const fadeDelay =
+          !wasInterrupted && outgoingHandle?.hasExitAnimation ? 0.15 : 0;
 
         gsap.set(incoming, { zIndex: 2 });
         gsap.set(outgoing, { zIndex: 1 });
 
-        await new Promise<void>((resolve) => {
-          gsap
-            .timeline({
-              defaults: { duration: 0.65, ease: "power2.inOut" },
-              onComplete: () => {
-                gsap.set(outgoing, { zIndex: 0 });
-                gsap.set(incoming, { zIndex: 1 });
-                resolve();
-              },
-            })
-            .to(outgoing, { autoAlpha: 0 }, 0)
-            .fromTo(incoming, { autoAlpha: 0 }, { autoAlpha: 1 }, 0);
-        });
+        transitionTl = gsap
+          .timeline({
+            onComplete: () => {
+              gsap.set(outgoing, { zIndex: 0 });
+              gsap.set(incoming, { zIndex: 1 });
+              transitionTl = null;
+            },
+          })
+          .add(() => {
+            slideRefs.current[nextIndex]?.enter();
+          }, fadeDelay)
+          .to(
+            outgoing,
+            { autoAlpha: 0, duration: 0.5, ease: "power2.inOut" },
+            fadeDelay,
+          )
+          .to(
+            incoming,
+            { autoAlpha: 1, duration: 0.5, ease: "power2.inOut" },
+            fadeDelay,
+          );
+      };
 
-        await slideRefs.current[nextIndex]?.enter();
-        isAnimating = false;
+      goToSlideRef.current = (index: number) => {
+        goToSlide(index);
       };
 
       const observer = Observer.create({
@@ -65,8 +99,8 @@ export default function Home() {
         wheelSpeed: -1,
         tolerance: 10,
         preventDefault: true,
-        onUp: () => goToSlide(currentIndex + 1),
-        onDown: () => goToSlide(currentIndex - 1),
+        onUp: () => goToSlide(currentIndex + 1, true),
+        onDown: () => goToSlide(currentIndex - 1, true),
       });
 
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -107,8 +141,13 @@ export default function Home() {
 
   return (
     <main ref={container} className="h-screen overflow-hidden">
+      <Navbar
+        activeIndex={activeIndex}
+        onSelectSlide={(index) => goToSlideRef.current(index)}
+        isDark={activeIndex === 2}
+      />
       <div className="presentation relative h-screen overflow-hidden">
-        <section className="slide absolute inset-0 z-[1] bg-white">
+        <section className="slide absolute inset-0 z-[1] flex items-center justify-center">
           <Section1
             ref={(el) => {
               slideRefs.current[0] = el;
