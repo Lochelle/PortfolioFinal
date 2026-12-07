@@ -1,8 +1,33 @@
+const skills = [
+  "Python",
+  "JavaScript",
+  "TypeScript",
+  "C#",
+  "ASP.NET",
+  "FastAPI",
+  "Django REST Framework",
+  "TensorFlow",
+  "MySQL",
+  "MongoDB",
+  "Next.js",
+  "React",
+  "React Native",
+  "Expo",
+  "Tailwind CSS",
+  "TanStack Query",
+  "Axios",
+  "Git",
+  "GitHub",
+  "Postman",
+  "MapLibre",
+  "OSRM",
+];
+
 const page = () => {
   return (
     <div className="py-32 px-64 flex flex-col">
-      <div className="flex flex-col gap-y-8">
-        <div className="grid grid-cols-2 gap-x-16">
+      <div className="flex flex-col gap-y-8 items-center">
+        <div className="flex flex-col w-[720px]">
           <div className="flex flex-col gap-y-16">
             <h1 className="text-9xl font-space-grotesk text-brand">About</h1>
             <div className="flex flex-col gap-y-4">
@@ -18,12 +43,21 @@ const page = () => {
                 into something you could actually play.
               </p>
               <p>
-                That curiosity slowly grew into an interest in technology and
-                eventually led me to programming. At some point, I realized that
-                I didn't just want to enjoy what other people created. I also
-                wanted to learn how to create things myself. I wanted to
-                understand the process behind the things that fascinated me as a
-                child.
+                That interest slowly began to develop during my junior high
+                school years. We had a brief introduction to programming in one
+                of our classes, where we learned a little about what it was and
+                how it worked. The school I attended wasn't particularly focused
+                on technology, and we only had one ICT subject throughout junior
+                high. Still, that small introduction was enough to spark my
+                curiosity.
+              </p>
+              <p>
+                Over time, that curiosity grew into an interest in technology,
+                which eventually led me to programming. At some point, I
+                realized that I didn't just want to enjoy the things other
+                people created. I also wanted to learn how to create things
+                myself. I wanted to understand the process behind the things
+                that had fascinated me as a child.
               </p>
               <p>
                 Looking back, I never expected that something as simple as
@@ -36,24 +70,80 @@ const page = () => {
             </div>
             <div className="flex flex-col gap-y-8">
               <div className="">
-                <p className="font-space-grotesk text-brand font-semibold text-4xl">
+                <p className="font-ibm-mono text-brand font-semibold text-4xl">
                   Experiences
+                </p>
+              </div>
+              <div className="flex flex-col gap-y-4">
+                <p>
+                  Since 2023, I've gained hands-on experience in software
+                  development through freelance work and collaborations with
+                  startup teams. Most of my experience has involved contributing
+                  to existing projects, developing new features, improving
+                  application functionality, and occasionally building
+                  applications from the ground up.
+                </p>
+                <p>
+                  In those <span className="font-semibold">3 years</span>, I've
+                  had the opportunity to:{" "}
                 </p>
               </div>
               <ul className="">
                 <li className="flex flex-row gap-x-2 items-center">
                   <span className="text-brand">•</span>
-                  <span>2.5+ years of experience in python</span>
+                  <span>Work on both frontend and backend development. </span>
                 </li>
                 <li className="flex flex-row gap-x-2 items-center">
                   <span className="text-brand">•</span>
-                  <span>2.5+ years of experience in python</span>
+                  <span>
+                    Contribute to existing applications and develop new
+                    features.
+                  </span>
                 </li>
                 <li className="flex flex-row gap-x-2 items-center">
                   <span className="text-brand">•</span>
-                  <span>2.5+ years of experience in python</span>
+                  <span>Build applications and projects from scratch. </span>
+                </li>
+                <li className="flex flex-row gap-x-2 items-center">
+                  <span className="text-brand">•</span>
+                  <span>
+                    Explore different technologies, tools, and development
+                    frameworks.
+                  </span>
+                </li>
+                <li className="flex flex-row gap-x-2 items-center">
+                  <span className="text-brand">•</span>
+                  <span>
+                    Collaborate with other developers and startup teams.
+                  </span>
+                </li>
+                <li className="flex flex-row gap-x-2 items-center">
+                  <span className="text-brand">•</span>
+                  <span>
+                    Gain practical experience in designing, developing, and
+                    maintaining applications.
+                  </span>
                 </li>
               </ul>
+            </div>
+            <div className="flex flex-col gap-y-8">
+              <div className="">
+                <p className="font-ibm-mono text-brand font-semibold text-4xl">
+                  Skills
+                </p>
+              </div>
+              <div className="">
+                {skills.map((skill, i) => {
+                  return (
+                    <span key={i} className="inline-block whitespace-nowrap">
+                      <span className="">{skill}</span>
+                      {i < skills.length - 1 && (
+                        <span className="text-brand mx-2">/</span>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
             </div>
           </div>
           <div></div>
