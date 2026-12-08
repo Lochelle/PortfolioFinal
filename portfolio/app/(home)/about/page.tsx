@@ -1,3 +1,7 @@
+"use client";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useRef } from "react";
+
 const skills = [
   "Python",
   "JavaScript",
@@ -24,14 +28,85 @@ const skills = [
 ];
 
 const page = () => {
+  const container = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      const t1 = gsap.timeline();
+      t1.set(".cont", {
+        visibility: "visible",
+      }).from(".title", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+      });
+
+      gsap.from(".text", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        stagger: {
+          each: 0.3,
+        },
+        scrollTrigger: {
+          trigger: ".text",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      const exp = gsap.from(".experiences", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        stagger: {
+          each: 0.3,
+        },
+        paused: true,
+      });
+      ScrollTrigger.create({
+        trigger: ".experiences",
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+        onEnter: () => {
+          exp.timeScale(1).play();
+        },
+        onLeaveBack: () => {
+          exp.timeScale(2).reverse();
+        },
+      });
+      const sk = gsap.from(".skills", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        stagger: {
+          each: 0.3,
+        },
+        paused: true,
+      });
+      ScrollTrigger.create({
+        trigger: ".skills",
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+        onEnter: () => {
+          sk.timeScale(1).play();
+        },
+        onLeaveBack: () => {
+          sk.timeScale(2).reverse();
+        },
+      });
+    },
+
+    { scope: container },
+  );
   return (
-    <div className="py-32 px-64 flex flex-col">
-      <div className="flex flex-col gap-y-8 items-center">
-        <div className="flex flex-col w-[720px]">
+    <div className="md:py-32 md:px-64 px-4 py-16 flex flex-col" ref={container}>
+      <div className="flex flex-col gap-y-8 items-center invisible cont">
+        <div className="flex flex-col md:w-[720px]">
           <div className="flex flex-col gap-y-16">
-            <h1 className="text-9xl font-space-grotesk text-brand">About</h1>
+            <h1 className="md:text-9xl text-8xl font-space-grotesk text-brand title">
+              About
+            </h1>
             <div className="flex flex-col gap-y-4">
-              <p>
+              <p className="text">
                 When I was younger, I was always fascinated by video games. I
                 could spend hours playing them, getting lost in their worlds,
                 enjoying the gameplay, and discovering new things. Back then, I
@@ -42,7 +117,7 @@ const page = () => {
                 mechanics worked, and how people were able to turn their ideas
                 into something you could actually play.
               </p>
-              <p>
+              <p className="text">
                 That interest slowly began to develop during my junior high
                 school years. We had a brief introduction to programming in one
                 of our classes, where we learned a little about what it was and
@@ -51,7 +126,7 @@ const page = () => {
                 high. Still, that small introduction was enough to spark my
                 curiosity.
               </p>
-              <p>
+              <p className="text">
                 Over time, that curiosity grew into an interest in technology,
                 which eventually led me to programming. At some point, I
                 realized that I didn't just want to enjoy the things other
@@ -59,7 +134,7 @@ const page = () => {
                 myself. I wanted to understand the process behind the things
                 that had fascinated me as a child.
               </p>
-              <p>
+              <p className="text">
                 Looking back, I never expected that something as simple as
                 playing video games would influence the path I would take in
                 life. What started as a childhood hobby eventually became the
@@ -70,12 +145,12 @@ const page = () => {
             </div>
             <div className="flex flex-col gap-y-8">
               <div className="">
-                <p className="font-ibm-mono text-brand font-semibold text-4xl">
+                <p className="font-ibm-mono text-brand font-semibold text-4xl experiences">
                   Experiences
                 </p>
               </div>
               <div className="flex flex-col gap-y-4">
-                <p>
+                <p className="experiences">
                   Since 2023, I've gained hands-on experience in software
                   development through freelance work and collaborations with
                   startup teams. Most of my experience has involved contributing
@@ -83,41 +158,41 @@ const page = () => {
                   application functionality, and occasionally building
                   applications from the ground up.
                 </p>
-                <p>
+                <p className="experiences">
                   In those <span className="font-semibold">3 years</span>, I've
                   had the opportunity to:{" "}
                 </p>
               </div>
-              <ul className="">
-                <li className="flex flex-row gap-x-2 items-center">
+              <ul className="flex flex-col md:gap-y-0 gap-y-2">
+                <li className="flex flex-row gap-x-2 items-center experiences">
                   <span className="text-brand">•</span>
                   <span>Work on both frontend and backend development. </span>
                 </li>
-                <li className="flex flex-row gap-x-2 items-center">
+                <li className="flex flex-row gap-x-2 items-center experiences">
                   <span className="text-brand">•</span>
                   <span>
                     Contribute to existing applications and develop new
                     features.
                   </span>
                 </li>
-                <li className="flex flex-row gap-x-2 items-center">
+                <li className="flex flex-row gap-x-2 items-center experiences">
                   <span className="text-brand">•</span>
                   <span>Build applications and projects from scratch. </span>
                 </li>
-                <li className="flex flex-row gap-x-2 items-center">
+                <li className="flex flex-row gap-x-2 items-center experiences">
                   <span className="text-brand">•</span>
                   <span>
                     Explore different technologies, tools, and development
                     frameworks.
                   </span>
                 </li>
-                <li className="flex flex-row gap-x-2 items-center">
+                <li className="flex flex-row gap-x-2 items-center experiences">
                   <span className="text-brand">•</span>
                   <span>
                     Collaborate with other developers and startup teams.
                   </span>
                 </li>
-                <li className="flex flex-row gap-x-2 items-center">
+                <li className="flex flex-row gap-x-2 items-center experiences">
                   <span className="text-brand">•</span>
                   <span>
                     Gain practical experience in designing, developing, and
@@ -128,11 +203,11 @@ const page = () => {
             </div>
             <div className="flex flex-col gap-y-8">
               <div className="">
-                <p className="font-ibm-mono text-brand font-semibold text-4xl">
+                <p className="font-ibm-mono text-brand font-semibold text-4xl skills">
                   Skills
                 </p>
               </div>
-              <div className="">
+              <div className="skills">
                 {skills.map((skill, i) => {
                   return (
                     <span key={i} className="inline-block whitespace-nowrap">
