@@ -56,6 +56,7 @@ const page = () => {
         stagger: {
           each: 0.3,
         },
+        delay: 0.5,
         scrollTrigger: {
           trigger: ".text",
           toggleActions: "play none none reverse",
