@@ -27,6 +27,15 @@ const skills = [
   "OSRM",
 ];
 
+const experiences = [
+  "Work on both frontend and backend development.",
+  "Contribute to existing applications and develop new features.",
+  "Build applications and projects from scratch.",
+  "Explore different technologies, tools, and development frameworks.",
+  "Collaborate with other developers and startup teams.",
+  "Gain practical experience in designing, developing, and maintaining applications.",
+];
+
 const page = () => {
   const container = useRef<HTMLDivElement>(null);
   useGSAP(
@@ -91,6 +100,27 @@ const page = () => {
         },
         onLeaveBack: () => {
           sk.timeScale(2).reverse();
+        },
+      });
+
+      const cv = gsap.from(".cv", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        stagger: {
+          each: 0.3,
+        },
+        paused: true,
+      });
+      ScrollTrigger.create({
+        trigger: ".cv",
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+        onEnter: () => {
+          cv.timeScale(1).play();
+        },
+        onLeaveBack: () => {
+          cv.timeScale(2).reverse();
         },
       });
     },
@@ -164,41 +194,17 @@ const page = () => {
                 </p>
               </div>
               <ul className="flex flex-col md:gap-y-0 gap-y-2">
-                <li className="flex flex-row gap-x-2 items-center experiences">
-                  <span className="text-brand">•</span>
-                  <span>Work on both frontend and backend development. </span>
-                </li>
-                <li className="flex flex-row gap-x-2 items-center experiences">
-                  <span className="text-brand">•</span>
-                  <span>
-                    Contribute to existing applications and develop new
-                    features.
-                  </span>
-                </li>
-                <li className="flex flex-row gap-x-2 items-center experiences">
-                  <span className="text-brand">•</span>
-                  <span>Build applications and projects from scratch. </span>
-                </li>
-                <li className="flex flex-row gap-x-2 items-center experiences">
-                  <span className="text-brand">•</span>
-                  <span>
-                    Explore different technologies, tools, and development
-                    frameworks.
-                  </span>
-                </li>
-                <li className="flex flex-row gap-x-2 items-center experiences">
-                  <span className="text-brand">•</span>
-                  <span>
-                    Collaborate with other developers and startup teams.
-                  </span>
-                </li>
-                <li className="flex flex-row gap-x-2 items-center experiences">
-                  <span className="text-brand">•</span>
-                  <span>
-                    Gain practical experience in designing, developing, and
-                    maintaining applications.
-                  </span>
-                </li>
+                {experiences.map((d, i) => {
+                  return (
+                    <li
+                      className="flex flex-row gap-x-2 items-center experiences"
+                      key={i}
+                    >
+                      <span className="text-brand">•</span>
+                      <span>{d}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
             <div className="flex flex-col gap-y-8">
@@ -220,8 +226,26 @@ const page = () => {
                 })}
               </div>
             </div>
+            <div className="flex flex-col gap-y-8 pb-8">
+              <p className="font-ibm-mono text-brand font-semibold text-4xl cv">
+                Want to know more?
+              </p>
+              <div className="flex flex-col gap-y-4 cv">
+                <p>
+                  If you want to know more about me, you can download my CV
+                  here.
+                </p>
+                <div className="flex">
+                  <a
+                    href="#"
+                    className="bg-transparent border border-brand text-brand hover:bg-brand/75 rounded-md shadow-lg drop-shadow-lg px-8 py-2 hover:text-white text"
+                  >
+                    Download CV
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-          <div></div>
         </div>
       </div>
     </div>
