@@ -1,4 +1,7 @@
-import { ExternalLink } from "lucide-react";
+"use client";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
 
 type Work = {
   label: string;
@@ -79,52 +82,136 @@ const works: Work[] = [
     role: "Programmer",
     year: "June 2026 – Present",
     location: "Baybay City, Leyte",
-    href: "",
+    href: "https://arangkada.qbdrive.org",
   },
 ];
 
-const page = () => {
+const WorksPage = () => {
+  const container = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline();
+      tl.set(".cont", {
+        visibility: "visible",
+      })
+        .from(".title", {
+          y: 30,
+          opacity: 0,
+          duration: 0.9,
+          ease: "power2.out",
+        })
+        .from(
+          ".intro",
+          {
+            y: 20,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power2.out",
+          },
+          "-=0.45",
+        );
+
+      gsap.utils.toArray<HTMLElement>(".work-item").forEach((item) => {
+        gsap.from(item, {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+        });
+      });
+    },
+    { scope: container },
+  );
+
   return (
-    <div className="md:py-32 md:px-64 px-4 py-16 flex flex-col">
-      <div className="flex flex-col gap-y-8 items-center cont">
-        <div className="flex flex-col md:w-[720px]">
-          <div className="flex flex-col gap-y-16">
-            <h1 className="md:text-9xl text-8xl font-space-grotesk text-brand title">
+    <div
+      className="min-h-screen px-6 pt-16 pb-28 md:pl-24 md:pr-12 md:py-28"
+      ref={container}
+    >
+      <div className="mx-auto w-full max-w-2xl invisible cont">
+        <div className="flex flex-col gap-y-12">
+          <header className="flex flex-col gap-y-3 title">
+            <p className="font-ibm-mono text-xs uppercase tracking-widest text-black/50">
+              02 / Selected Projects
+            </p>
+            <h1 className="font-space-grotesk text-6xl sm:text-7xl md:text-8xl font-semibold tracking-tight leading-none text-brand">
               Works
             </h1>
-            <div className="flex flex-col gap-y-4">
-              Here's a closer look of some projects I've been involved in, from
-              developing applications with a team to bringing ideas to life from
-              scratch. Each project represents a different experience and a
-              chance to explore, learn, and grow as a developer.
-            </div>
-            <div className="flex flex-col gap-y-8 md:pb-0 pb-8">
-              {works.map((d, i) => {
+          </header>
+
+          <p className="text-base leading-relaxed text-black/80 intro">
+            Here&apos;s a closer look at some projects I&apos;ve been involved
+            in, from developing applications with a team to bringing ideas to
+            life from scratch. Each project represents a different experience
+            and a chance to explore, learn, and grow as a developer.
+          </p>
+
+          <div className="divide-y divide-black/10 border-y border-black/10">
+            {works.map((work, i) => {
+              const hasLink = work.href !== "";
+              const indexLabel = String(i + 1).padStart(2, "0");
+
+              const content = (
+                <div className="flex flex-col gap-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-ibm-mono text-xs text-brand">
+                      {indexLabel}
+                    </span>
+                    <span className="font-ibm-mono text-xs text-black/50">
+                      {work.year}
+                    </span>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-4">
+                    <h2 className="font-space-grotesk text-2xl sm:text-3xl font-semibold tracking-tight text-black transition-colors duration-200 group-hover:text-brand">
+                      {work.label}
+                    </h2>
+                    {hasLink && (
+                      <ArrowUpRight
+                        size={18}
+                        className="mt-1.5 shrink-0 text-black/40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+                      />
+                    )}
+                  </div>
+
+                  <p className="font-ibm-mono text-xs text-black/60">
+                    {work.role}
+                    <span className="mx-2 text-brand">·</span>
+                    {work.location}
+                  </p>
+
+                  <p className="text-sm sm:text-base leading-relaxed text-black/75">
+                    {work.description}
+                  </p>
+                </div>
+              );
+
+              if (hasLink) {
                 return (
                   <a
-                    href={d.href !== "" ? d.href : "#"}
-                    className="flex flex-col gap-y-2"
-                    key={i}
+                    key={work.label}
+                    href={work.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block py-8 transition-colors work-item"
                   >
-                    <p className="text-4xl font-ibm-mono font-semibold text-brand">
-                      {d.label}
-                      {d.href !== "" && (
-                        <ExternalLink
-                          size={20}
-                          className="text-brand inline ml-2"
-                        />
-                      )}
-                    </p>
-                    <p className="text-black/75 text-sm">
-                      {d.role} <span className="text-brand mx-2">•</span>
-                      {d.location} <span className="text-brand mx-2">•</span>
-                      {d.year}
-                    </p>
-                    <p className="">{d.description}</p>
+                    {content}
                   </a>
                 );
-              })}
-            </div>
+              }
+
+              return (
+                <article key={work.label} className="py-8 work-item">
+                  {content}
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -132,4 +219,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default WorksPage;
