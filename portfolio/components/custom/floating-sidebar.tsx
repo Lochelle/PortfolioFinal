@@ -92,7 +92,7 @@ const FloatingSidebar = () => {
     <aside
       aria-label="Floating navigation"
       className={cn(
-        "fixed z-40 flex items-center border border-black/10 bg-white/80 backdrop-blur-md shadow-sm transition-all duration-300",
+        "fixed z-40 flex items-center border border-black/10 bg-white/80 backdrop-blur-md drop-shadow-md shadow-sm transition-all duration-300",
         // Mobile: bottom floating dock
         "bottom-4 left-1/2 -translate-x-1/2 flex-row gap-1 rounded-full px-3 py-2",
         // Desktop: left floating vertical rail

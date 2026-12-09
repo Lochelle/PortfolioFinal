@@ -164,7 +164,7 @@ export default function Home() {
           />
         </section>
 
-        <section className="slide absolute inset-0 bg-gray-100 text-white opacity-0 invisible">
+        <section className="slide absolute inset-0 bg-gray-100 opacity-0 invisible flex justify-center items-center">
           <Section3 />
         </section>
 
