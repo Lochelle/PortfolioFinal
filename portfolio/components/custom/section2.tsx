@@ -60,7 +60,7 @@ const Section2 = ({ ref }: Section1Props) => {
   }));
 
   return (
-    <div className="flex flex-col md:py-32 md:px-64 px-4" ref={container}>
+    <div className="flex flex-col md:py-32 md:px-64 px-6" ref={container}>
       <div className="md:grid grid-cols-2 flex flex-col md:gap-x-16 gap-y-16 w-full md:items-center items-start justify-center invisible cont">
         <div className="flex flex-col md:gap-y-4 gap-y-2 md:items-end items-start">
           <p className="font-ibm-mono text-black/50 tracking-tighter control">

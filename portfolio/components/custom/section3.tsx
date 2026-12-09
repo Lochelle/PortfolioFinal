@@ -1,6 +1,6 @@
 const Section3 = () => {
   return (
-    <div className="flex flex-col md:py-32 md:px-64 px-4">
+    <div className="flex flex-col md:py-32 md:px-64 px-6">
       <div className="flex flex-col md:gap-x-16 gap-y-16 w-full md:items-center items-start justify-center cont">
         <div className="flex flex-col md:gap-y-4 gap-y-2 md:items-center items-start">
           <p className="font-ibm-mono text-black/50 tracking-tighter control">
