@@ -227,7 +227,7 @@ const page = () => {
                 })}
               </div>
             </div>
-            <div className="flex flex-col gap-y-8 pb-8">
+            <div className="flex flex-col gap-y-8 md:pb-0 pb-8">
               <p className="font-ibm-mono text-brand font-semibold text-4xl cv">
                 Want to know more?
               </p>

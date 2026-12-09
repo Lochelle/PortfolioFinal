@@ -21,7 +21,7 @@ const Section3 = () => {
               </p>
             </div>
           </div>
-          <div className="flex flex-row gap-x-2">
+          <div className="flex flex-row gap-x-2 mt-4 md:mt-1">
             <a
               href="/works"
               className="bg-transparent border border-brand text-brand hover:bg-brand/75 rounded-md shadow-lg drop-shadow-lg px-8 py-2 hover:text-white text"
