@@ -95,7 +95,7 @@ const Section2 = ({ ref }: Section2Props) => {
               href="/about"
               className="bg-transparent border border-brand text-brand hover:bg-brand hover:text-white rounded-md shadow-sm px-6 sm:px-8 py-2.5 text-sm sm:text-base transition-colors duration-200 text"
             >
-              Know more
+              Know More
             </a>
           </div>
         </div>
