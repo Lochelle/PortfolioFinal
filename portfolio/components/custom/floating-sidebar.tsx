@@ -60,7 +60,7 @@ const ROUTE_LINKS = [
   { href: "/works", label: "Works", icon: Briefcase },
 ];
 
-const SOCIAL_LINKS = [
+export const SOCIAL_LINKS = [
   {
     href: "https://github.com",
     label: "GitHub",

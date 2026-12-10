@@ -153,6 +153,7 @@ export default function Home() {
             ref={(el) => {
               slideRefs.current[0] = el;
             }}
+            onSelectSlide={(index) => goToSlideRef.current(index)}
           />
         </section>
 
@@ -164,8 +165,12 @@ export default function Home() {
           />
         </section>
 
-        <section className="slide absolute inset-0 bg-gray-100 opacity-0 invisible flex justify-center items-center">
-          <Section3 />
+        <section className="slide absolute inset-0 opacity-0 flex items-center justify-center invisible">
+          <Section3
+            ref={(el) => {
+              slideRefs.current[2] = el;
+            }}
+          />
         </section>
 
         <section className="slide absolute inset-0 bg-gray-100 text-white opacity-0 invisible">
