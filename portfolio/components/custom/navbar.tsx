@@ -102,13 +102,13 @@ const Navbar = ({
             type="button"
             onClick={() => onSelectSlide?.(2)}
             className={cn(
-              "px-4 py-2 font-ibm-mono text-xs uppercase tracking-wider border transition-colors duration-500 cursor-pointer",
+              "px-4 py-2 font-ibm-mono text-xs uppercase tracking-wider border transition-colors duration-500 cursor-pointer drop-shadow-md",
               isDark
                 ? "bg-white text-black border-white/25 hover:bg-white/90"
-                : "bg-black text-white border-black/25 hover:bg-black/90",
+                : "bg-brand text-white hover:bg-brand/75",
             )}
           >
-            Contact
+            Download CV
           </Button>
         </div>
       </nav>

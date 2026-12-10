@@ -47,7 +47,7 @@ const works: Work[] = [
     role: "Intern Programmer",
     year: "September 2023 – January 2024",
     location: "Cebu City, Cebu",
-    href: "",
+    href: "https://fullscale.ph",
   },
   {
     label: "Joanne Car Rental Services",
@@ -78,8 +78,9 @@ const works: Work[] = [
   },
   {
     label: "ArangKada",
-    description: "Worked as a programmer.",
-    role: "Programmer",
+    description:
+      "Worked as a freelance full-stack developer, developing the backend with FastAPI and the frontend with Next.js.",
+    role: "Freelance Full-Stack Developer",
     year: "June 2026 – Present",
     location: "Baybay City, Leyte",
     href: "https://arangkada.qbdrive.org",
