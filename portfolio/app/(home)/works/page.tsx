@@ -12,78 +12,78 @@ type Work = {
   location: string;
 };
 
-const works: Work[] = [
+export const works: Work[] = [
   {
     label: "Quark",
     description:
-      "Designed and implemented the backend of a POS and E-Commerce prototype. Formulated the organization's overall technology strategy and ensured its technology systems were scalable, secure, and aligned with business objectives.",
+      "Contributed to the development of an e-commerce and Point-of-Sale (POS) platform for medical supplies. Developed backend services, database operations, and AI-powered product search functionality using OpenAI's ChatGPT API, Flask, React, and MongoDB.",
     role: "Programmer",
     year: "April 2023 – June 2023",
-    location: "Baybay City, Leyte",
     href: "",
+    location: "Baybay City, Leyte",
   },
   {
     label: "DOIFY",
     description:
-      "Developed a web application to automate projects, tasks, and their respective invoices. Assisted in software architecture documentation and designed the backend and initial frontend.",
+      "Developed features for an automated project management and invoicing web application, including project tracking, time-based task management, and PDF invoice generation. Worked on backend APIs, authentication, database operations, and frontend development using Flask, React, and MongoDB.",
     role: "Freelance Programmer",
     year: "June 2023 – July 2023",
-    location: "Baybay City, Leyte",
     href: "",
+    location: "Baybay City, Leyte",
   },
   {
     label: "Fruitful Cups",
     description:
-      "Worked as a full-stack developer and assisted in designing the software architecture.",
-    role: "Programmer",
+      "Contributed to the development of a Point-of-Sale (POS) system for fruit sales. Developed backend services, CRUD operations, authentication, and frontend-backend integrations using Django, React, and MongoDB.",
+    role: "Programmer / Full-Stack Developer",
     year: "July 2023 – September 2023",
-    location: "Baybay City, Leyte",
     href: "",
+    location: "Baybay City, Leyte",
   },
   {
     label: "Full Scale",
     description:
-      "Worked as a backend developer assigned to an ASP.NET development team.",
+      "Worked with the backend development team to build an internal company event management system. Developed CRUD functionalities, managed SQL database operations, and implemented backend features for event management and employee notifications using ASP.NET and SQL.",
     role: "Intern Programmer",
     year: "September 2023 – January 2024",
+    href: "",
     location: "Cebu City, Cebu",
-    href: "https://fullscale.ph",
   },
   {
     label: "Joanne Car Rental Services",
     description:
-      "Worked as a freelance full-stack developer, developing the backend with Django and the frontend with Vite + React.",
+      "Developed a customized car rental web application featuring user and vehicle management, booking workflows, and reservation validation to prevent scheduling conflicts. Built backend services and integrated frontend components using Django, React, and MongoDB.",
     role: "Freelance Full-Stack Developer",
     year: "March 2024 – November 2024",
-    location: "Tacloban City, Leyte",
     href: "",
+    location: "Tacloban City, Leyte",
   },
   {
     label: "QBDrive",
     description:
-      "Worked as a full-stack developer using FastAPI for the backend and Next.js for the frontend.",
-    role: "Programmer",
+      "Developed and integrated backend services and frontend features for a vehicle booking platform. Implemented secure authentication, reservation management, date-range validation, and vehicle availability filtering using FastAPI, Next.js, and MongoDB.",
+    role: "Full-Stack Developer",
     year: "November 2024 – June 2026",
-    location: "Baybay City, Leyte",
     href: "",
+    location: "Baybay City, Leyte",
   },
   {
     label: "Mobile Feed Detection App with CNN",
     description:
-      "Developed a mobile application using React Native, a web application using Next.js, and a backend server using FastAPI.",
-    role: "Project Assistant II | Programmer",
+      "Contributed to the development and evaluation of CNN-based feed classification models using ResNet and MobileNetV3. Integrated trained machine learning models into FastAPI backend services for image classification and supported mobile and web application development using React Native and Next.js.",
+    role: "Project Assistant II / Programmer",
     year: "March 2025 – April 2026",
-    location: "VSU, Baybay City, Leyte",
     href: "",
+    location: "VSU, Baybay City, Leyte",
   },
   {
     label: "ArangKada",
     description:
-      "Worked as a freelance full-stack developer, developing the backend with FastAPI and the frontend with Next.js.",
-    role: "Freelance Full-Stack Developer",
+      "Developed backend services and RESTful APIs for an on-demand delivery and logistics platform. Implemented delivery request management, rider assignment, booking workflows, and route generation through OSRM integration. Contributed to web and cross-platform mobile development using FastAPI, Next.js, React Native, Expo, and MongoDB.",
+    role: "Programmer / Full-Stack Developer",
     year: "June 2026 – Present",
+    href: "",
     location: "Baybay City, Leyte",
-    href: "https://arangkada.qbdrive.org",
   },
 ];
 
