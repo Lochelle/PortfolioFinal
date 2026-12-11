@@ -46,7 +46,7 @@ export const works: Work[] = [
       "Worked with the backend development team to build an internal company event management system. Developed CRUD functionalities, managed SQL database operations, and implemented backend features for event management and employee notifications using ASP.NET and SQL.",
     role: "Intern Programmer",
     year: "September 2023 – January 2024",
-    href: "",
+    href: "https://fullscale.ph",
     location: "Cebu City, Cebu",
   },
   {
@@ -82,7 +82,7 @@ export const works: Work[] = [
       "Developed backend services and RESTful APIs for an on-demand delivery and logistics platform. Implemented delivery request management, rider assignment, booking workflows, and route generation through OSRM integration. Contributed to web and cross-platform mobile development using FastAPI, Next.js, React Native, Expo, and MongoDB.",
     role: "Programmer / Full-Stack Developer",
     year: "June 2026 – Present",
-    href: "",
+    href: "https://arangkada.qbdrive.org",
     location: "Baybay City, Leyte",
   },
 ];
