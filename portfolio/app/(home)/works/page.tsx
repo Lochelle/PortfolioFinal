@@ -63,7 +63,7 @@ export const works: Work[] = [
     description:
       "Developed backend services and RESTful APIs for an on-demand delivery and logistics platform. Implemented delivery request management, rider assignment, booking workflows, and route generation through OSRM integration. Contributed to web and cross-platform mobile development using FastAPI, Next.js, React Native, Expo, and MongoDB.",
     role: "Programmer / Full-Stack Developer",
-    year: "June 2026 – Present",
+    year: "June 2026 – December 2026",
     href: "https://arangkada.qbdrive.org",
     location: "Baybay City, Leyte",
   },
