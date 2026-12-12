@@ -77,7 +77,7 @@ export const SOCIAL_LINKS = [
     icon: FacebookIcon,
   },
   {
-    href: "mailto:hello@example.com",
+    href: "mailto:ajamoscowork@gmail.com",
     label: "Email",
     icon: Mail,
   },
