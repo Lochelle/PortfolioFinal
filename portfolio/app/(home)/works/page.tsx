@@ -14,29 +14,11 @@ type Work = {
 
 export const works: Work[] = [
   {
-    label: "Quark",
+    label: "Freelance and Startup Development Projects",
     description:
-      "Contributed to the development of an e-commerce and Point-of-Sale (POS) platform for medical supplies. Developed backend services, database operations, and AI-powered product search functionality using OpenAI's ChatGPT API, Flask, React, and MongoDB.",
-    role: "Programmer",
-    year: "April 2023 – June 2023",
-    href: "",
-    location: "Baybay City, Leyte",
-  },
-  {
-    label: "DOIFY",
-    description:
-      "Developed features for an automated project management and invoicing web application, including project tracking, time-based task management, and PDF invoice generation. Worked on backend APIs, authentication, database operations, and frontend development using Flask, React, and MongoDB.",
-    role: "Freelance Programmer",
-    year: "June 2023 – July 2023",
-    href: "",
-    location: "Baybay City, Leyte",
-  },
-  {
-    label: "Fruitful Cups",
-    description:
-      "Contributed to the development of a Point-of-Sale (POS) system for fruit sales. Developed backend services, CRUD operations, authentication, and frontend-backend integrations using Django, React, and MongoDB.",
+      "Developed multiple full-stack web applications, including e-commerce and POS systems, project management and invoicing platforms, and AI-assisted medical supply search. Worked with Flask, Django, React, Vite, MongoDB, RESTful APIs, and JWT authentication.",
     role: "Programmer / Full-Stack Developer",
-    year: "July 2023 – September 2023",
+    year: "April 2023 – September 2023",
     href: "",
     location: "Baybay City, Leyte",
   },

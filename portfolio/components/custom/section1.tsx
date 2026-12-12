@@ -156,7 +156,7 @@ const Section1 = ({ ref, onSelectSlide }: Section1Props) => {
                   className="group relative flex h-9 w-9 items-center justify-center rounded-full text-black/60 transition-colors duration-200 hover:bg-brand/10 hover:text-brand"
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
-                  <span className="pointer-events-none hidden md:block absolute bottom-full mb- whitespace-nowrap rounded-md border border-black/10 bg-white px-2.5 py-1 font-ibm-mono text-xs text-black opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
+                  <span className="pointer-events-none hidden md:block absolute bottom-full mb-1 whitespace-nowrap rounded-md border border-black/10 bg-white px-2.5 py-1 font-ibm-mono text-xs text-black opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
                     {item.label}
                   </span>
                 </a>

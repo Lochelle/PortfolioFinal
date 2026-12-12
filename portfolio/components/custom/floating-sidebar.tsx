@@ -62,7 +62,7 @@ const ROUTE_LINKS = [
 
 export const SOCIAL_LINKS = [
   {
-    href: "https://github.com",
+    href: "https://github.com/Lochelle",
     label: "GitHub",
     icon: GitHubIcon,
   },
