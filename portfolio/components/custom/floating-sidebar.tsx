@@ -67,7 +67,7 @@ export const SOCIAL_LINKS = [
     icon: GitHubIcon,
   },
   {
-    href: "https://linkedin.com/in/adrian-jacob-amosco-914905268",
+    href: "https://linkedin.com/in/ajamoscowork-914905268",
     label: "LinkedIn",
     icon: LinkedInIcon,
   },
