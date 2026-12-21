@@ -105,7 +105,7 @@ const Section4 = ({ ref }: Section4Props) => {
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     className="relative group-hover:text-brand group-hover:font-semibold transition-all duration-200"
                   >
-                    {email ?? item.href}
+                    <span className="line-clamp-1">{email ?? item.href}</span>
                     <span className="absolute -bottom-1 md:-bottom-2 w-full left-0 h-0.5 origin-left transition-transform duration-300 scale-x-0 group-hover:scale-x-100 bg-brand" />
                   </a>
                 </div>
