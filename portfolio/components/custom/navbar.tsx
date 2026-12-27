@@ -58,7 +58,7 @@ const Navbar = ({
         </button>
 
         <ul className="hidden md:flex items-center gap-8">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.map(item => {
             const isActive = activeIndex === item.index;
             return (
               <li key={item.code}>
@@ -98,18 +98,17 @@ const Navbar = ({
         </ul>
 
         <div className="flex items-center gap-3">
-          <Button
-            type="button"
-            onClick={() => onSelectSlide?.(2)}
+          <a
+            href="https://drive.google.com/uc?export=download&id=1IOuqyhhlf-oQj4j8NUdHHArqrRxRDmw8"
             className={cn(
-              "px-4 py-2 font-ibm-mono text-xs uppercase tracking-wider border transition-colors duration-500 cursor-pointer drop-shadow-md",
+              "px-4 py-2 font-ibm-mono text-xs uppercase tracking-wider border transition-colors duration-500 cursor-pointer drop-shadow-md rounded-sm",
               isDark
                 ? "bg-white text-black border-white/25 hover:bg-white/90"
                 : "bg-brand text-white hover:bg-brand/75",
             )}
           >
             Download CV
-          </Button>
+          </a>
         </div>
       </nav>
     </header>
