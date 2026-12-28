@@ -95,7 +95,7 @@ const WorksPage = () => {
           "-=0.45",
         );
 
-      gsap.utils.toArray<HTMLElement>(".work-item").forEach((item) => {
+      gsap.utils.toArray<HTMLElement>(".work-item").forEach(item => {
         gsap.from(item, {
           y: 24,
           opacity: 0,
@@ -136,65 +136,67 @@ const WorksPage = () => {
           </p>
 
           <div className="divide-y divide-black/10 border-y border-black/10">
-            {works.map((work, i) => {
-              const hasLink = work.href !== "";
-              const indexLabel = String(i + 1).padStart(2, "0");
+            {works
+              .map((work, i) => {
+                const hasLink = work.href !== "";
+                const indexLabel = String(i + 1).padStart(2, "0");
 
-              const content = (
-                <div className="flex flex-col gap-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-ibm-mono text-xs text-brand">
-                      {indexLabel}
-                    </span>
-                    <span className="font-ibm-mono text-xs text-black/50">
-                      {work.year}
-                    </span>
+                const content = (
+                  <div className="flex flex-col gap-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-ibm-mono text-xs text-brand">
+                        {indexLabel}
+                      </span>
+                      <span className="font-ibm-mono text-xs text-black/50">
+                        {work.year}
+                      </span>
+                    </div>
+
+                    <div className="flex items-start justify-between gap-4">
+                      <h2 className="font-space-grotesk text-2xl sm:text-3xl font-semibold tracking-tight text-black transition-colors duration-200 group-hover:text-brand">
+                        {work.label}
+                      </h2>
+                      {hasLink && (
+                        <ArrowUpRight
+                          size={18}
+                          className="mt-1.5 shrink-0 text-black/40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+                        />
+                      )}
+                    </div>
+
+                    <p className="font-ibm-mono text-xs text-black/60">
+                      {work.role}
+                      <span className="mx-2 text-brand">·</span>
+                      {work.location}
+                    </p>
+
+                    <p className="text-sm sm:text-base leading-relaxed text-black/75">
+                      {work.description}
+                    </p>
                   </div>
-
-                  <div className="flex items-start justify-between gap-4">
-                    <h2 className="font-space-grotesk text-2xl sm:text-3xl font-semibold tracking-tight text-black transition-colors duration-200 group-hover:text-brand">
-                      {work.label}
-                    </h2>
-                    {hasLink && (
-                      <ArrowUpRight
-                        size={18}
-                        className="mt-1.5 shrink-0 text-black/40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
-                      />
-                    )}
-                  </div>
-
-                  <p className="font-ibm-mono text-xs text-black/60">
-                    {work.role}
-                    <span className="mx-2 text-brand">·</span>
-                    {work.location}
-                  </p>
-
-                  <p className="text-sm sm:text-base leading-relaxed text-black/75">
-                    {work.description}
-                  </p>
-                </div>
-              );
-
-              if (hasLink) {
-                return (
-                  <a
-                    key={work.label}
-                    href={work.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block py-8 transition-colors work-item"
-                  >
-                    {content}
-                  </a>
                 );
-              }
 
-              return (
-                <article key={work.label} className="py-8 work-item">
-                  {content}
-                </article>
-              );
-            })}
+                if (hasLink) {
+                  return (
+                    <a
+                      key={work.label}
+                      href={work.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block py-8 transition-colors work-item"
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <article key={work.label} className="py-8 work-item">
+                    {content}
+                  </article>
+                );
+              })
+              .reverse()}
           </div>
         </div>
       </div>
