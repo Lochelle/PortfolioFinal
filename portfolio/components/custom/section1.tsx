@@ -108,7 +108,7 @@ const Section1 = ({ ref, onSelectSlide }: Section1Props) => {
             <div className="flex flex-col md:text-end gap-y-4 md:gap-y-6">
               <div className="leading-[1.08] text-4xl sm:text-5xl lg:text-[56px]">
                 <h1 className="font-space-grotesk font-semibold text">
-                  Hi, I&apos;m <span className="text-brand">Lusil.</span>
+                  Hi, I&apos;m <span className="text-brand">Jacob.</span>
                 </h1>
                 <h1 className="font-space-grotesk font-semibold leading-[1.08] text">
                   A Programmer.

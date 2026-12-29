@@ -45,7 +45,7 @@ const Navbar = ({
           className="flex items-center gap-2.5 text-left cursor-pointer"
         >
           <span className="font-space-grotesk text-lg font-semibold tracking-tight text-brand">
-            Lusil
+            Jacob
           </span>
           <span
             className={cn(

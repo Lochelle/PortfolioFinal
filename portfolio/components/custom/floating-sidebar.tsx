@@ -71,11 +71,11 @@ export const SOCIAL_LINKS = [
     label: "LinkedIn",
     icon: LinkedInIcon,
   },
-  {
-    href: "https://facebook.com",
-    label: "Facebook",
-    icon: FacebookIcon,
-  },
+  // {
+  //   href: "https://facebook.com",
+  //   label: "Facebook",
+  //   icon: FacebookIcon,
+  // },
   {
     href: "mailto:ajamoscowork@gmail.com",
     label: "Email",
@@ -100,7 +100,7 @@ const FloatingSidebar = () => {
       )}
     >
       <nav aria-label="Pages" className="flex flex-row md:flex-col gap-1">
-        {ROUTE_LINKS.map((item) => {
+        {ROUTE_LINKS.map(item => {
           const Icon = item.icon;
           const isActive =
             item.href === "/"
@@ -135,7 +135,7 @@ const FloatingSidebar = () => {
       />
 
       <div className="flex flex-row md:flex-col gap-1">
-        {SOCIAL_LINKS.map((item) => {
+        {SOCIAL_LINKS.map(item => {
           const Icon = item.icon;
           const isExternal = item.href.startsWith("http");
 
