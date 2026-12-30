@@ -99,7 +99,7 @@ const Navbar = ({
 
         <div className="flex items-center gap-3">
           <a
-            href="https://drive.google.com/uc?export=download&id=1IOuqyhhlf-oQj4j8NUdHHArqrRxRDmw8"
+            href="https://drive.google.com/uc?export=download&id=1XwbbIFmSqfaozI3gE37hPmR_yKtNSEbb"
             className={cn(
               "px-4 py-2 font-ibm-mono text-xs uppercase tracking-wider border transition-colors duration-500 cursor-pointer drop-shadow-md rounded-sm",
               isDark
