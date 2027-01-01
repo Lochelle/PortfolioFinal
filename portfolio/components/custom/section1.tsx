@@ -1,8 +1,9 @@
 "use client";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { useImperativeHandle, useRef, type Ref } from "react";
+import { Suspense, useImperativeHandle, useRef, type Ref } from "react";
 import { SOCIAL_LINKS } from "./floating-sidebar";
 import { NAV_ITEMS } from "./navbar";
+import CurrentYear from "./get-year";
 
 export type SlideHandle = {
   enter: () => void;
@@ -123,7 +124,7 @@ const Section1 = ({ ref, onSelectSlide }: Section1Props) => {
           </div>
           <div className="flex flex-col border-t border-black/10 pt-8 md:border-t-0 md:pt-0">
             <ul className="flex flex-col gap-y-2 md:gap-y-3 font-ibm-mono">
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.map(item => {
                 return (
                   <li key={item.code} className="links cursor-pointer">
                     <button
@@ -164,7 +165,12 @@ const Section1 = ({ ref, onSelectSlide }: Section1Props) => {
             })}
           </div>
           <div className="flex text-sm text-black/50 font-ibm-mono icons mx-2 md:mx-0">
-            <p>© 2026</p>
+            <p>
+              ©{" "}
+              <Suspense fallback={<span>---</span>}>
+                <CurrentYear />
+              </Suspense>
+            </p>
           </div>
         </div>
       </div>
